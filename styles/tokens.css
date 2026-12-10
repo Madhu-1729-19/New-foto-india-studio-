@@ -1,0 +1,129 @@
+/* ==========================================================================
+   NEW FOTO INDIA COLOR LAB STUDIO — STAGE 1 DESIGN SYSTEM TOKENS
+   Palette: Charcoal, Warm Ivory, White, Champagne Gold
+   Typography: Playfair Display (Headings) + Inter (UI & Body)
+   Spacing: 8-point modular scale
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. COLOR TOKENS
+     ------------------------------------------------------------------------ */
+  --color-bg-page: #FFFFFF;
+  --color-bg-ivory: #F7F4EE;
+  --color-bg-ivory-alt: #EFECE4;
+  --color-bg-surface: #FAF8F4;
+  --color-bg-charcoal: #1A1917;
+  --color-bg-charcoal-deep: #121110;
+  --color-bg-charcoal-soft: #252320;
+
+  --color-text-primary: #1A1917;
+  --color-text-secondary: #5A564F;
+  --color-text-muted: #847E75;
+  --color-text-on-dark: #F7F4EE;
+  --color-text-on-dark-muted: #C9C2B6;
+
+  --color-gold: #C5A46D;
+  --color-gold-hover: #B39056;
+  --color-gold-light: #DFC9A2;
+  --color-gold-subtle: rgba(197, 164, 109, 0.14);
+
+  --color-border-light: #E6E0D5;
+  --color-border-medium: #D4CCC0;
+  --color-border-dark: rgba(247, 244, 238, 0.14);
+
+  /* ------------------------------------------------------------------------
+     2. TYPOGRAPHY TOKENS
+     ------------------------------------------------------------------------ */
+  --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Fluid Type Scale (Matches Stage 1 Spec) */
+  /* Hero: 38-44px mobile -> 64-76px desktop */
+  --text-hero: clamp(2.5rem, 1.8rem + 2.5vw, 4.5rem);
+  /* Section Headings: 28-32px mobile -> 38-46px desktop */
+  --text-h2: clamp(1.875rem, 1.5rem + 1.35vw, 2.75rem);
+  /* Subheadings: 22-26px */
+  --text-h3: clamp(1.375rem, 1.25rem + 0.35vw, 1.625rem);
+  /* Card / Item Title */
+  --text-h4: 1.125rem;
+  /* Body Text: 16-18px */
+  --text-body: clamp(1rem, 0.96rem + 0.15vw, 1.125rem);
+  --text-body-sm: 0.9375rem;
+  /* Navigation: 14-15px */
+  --text-nav: 0.875rem;
+  /* Buttons: 13-15px */
+  --text-btn: 0.875rem;
+  /* Small Labels / Eyebrows: 11-12px */
+  --text-label: 0.75rem;
+  --text-micro: 0.6875rem;
+
+  --leading-hero: 1.08;
+  --leading-heading: 1.18;
+  --leading-sub: 1.35;
+  --leading-body: 1.65;
+
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.08em;
+  --tracking-eyebrow: 0.16em;
+
+  /* ------------------------------------------------------------------------
+     3. 8-POINT SPACING SYSTEM
+     ------------------------------------------------------------------------ */
+  --space-1: 0.25rem;   /* 4px (half-step for hairline precision) */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 1rem;      /* 16px */
+  --space-4: 1.5rem;    /* 24px */
+  --space-5: 2rem;      /* 32px */
+  --space-6: 2.5rem;    /* 40px */
+  --space-7: 3rem;      /* 48px */
+  --space-8: 4rem;      /* 64px */
+  --space-9: 4.5rem;    /* 72px */
+  --space-10: 5rem;     /* 80px */
+  --space-12: 6rem;     /* 96px */
+  --space-14: 7rem;     /* 112px */
+
+  /* Semantic Layout Spacing */
+  --container-max: 1280px;
+  --container-pad-desktop: 72px;   /* 64-80px */
+  --container-pad-tablet: 36px;    /* 32-40px */
+  --container-pad-mobile: 24px;    /* 20-24px */
+
+  --section-py-desktop: 104px;     /* 96-120px */
+  --section-py-mobile: 64px;       /* 56-72px */
+
+  --grid-gap-desktop: 32px;        /* 24-32px */
+  --grid-gap-mobile: 20px;
+  --card-padding: 24px;            /* 20-24px */
+
+  /* ------------------------------------------------------------------------
+     4. COMPONENT DIMENSIONS & RADII
+     ------------------------------------------------------------------------ */
+  --announcement-height: 34px;     /* 32-36px */
+  --nav-height: 80px;              /* 76-88px */
+  --nav-height-scrolled: 68px;     /* Subtle compact sticky height */
+  --btn-height: 50px;              /* 48-54px */
+  --btn-height-sm: 44px;
+
+  --radius-sm: 4px;                /* 4-10px consistent scale */
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* ------------------------------------------------------------------------
+     5. ELEVATION & STAGE 2 MOTION SYSTEM
+     ------------------------------------------------------------------------ */
+  --shadow-subtle: 0 4px 20px rgba(26, 25, 23, 0.05);
+  --shadow-card-hover: 0 12px 28px rgba(26, 25, 23, 0.08);
+  --shadow-nav-sticky: 0 6px 24px rgba(26, 25, 23, 0.06);
+
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-hover: 220ms;           /* 180-250ms small hover */
+  --motion-btn: 260ms;             /* 200-300ms buttons */
+  --motion-header: 380ms;          /* 300-450ms header transitions */
+  --motion-reveal: 700ms;          /* 600-800ms section reveals */
+  --motion-image: 800ms;           /* 700-900ms image reveals */
+
+  --transition-fast: var(--motion-hover) var(--ease-luxury);
+  --transition-base: 300ms var(--ease-luxury);
+}

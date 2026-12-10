@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="New Foto India Color Lab Studio — Luxury photo frames, fine-art printing, archival restoration, and personalised gifting in Bengaluru, India.">
+  <title>NEW FOTO INDIA COLOR LAB STUDIO | Luxury Photo Frames &amp; Fine-Art Printing — Bengaluru</title>
+
+  <!-- Typography: Playfair Display (Headings) & Inter (Body / Navigation) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <!-- Design System Stylesheets -->
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/sections.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- =====================================================================
+       SECTION 01 — ANNOUNCEMENT BAR (32-36px)
+       ===================================================================== -->
+  <div class="announcement-bar" role="region" aria-label="Studio announcements">
+    <p class="announcement-bar__text">
+      Premium Photo Printing <span class="announcement-bar__sep" aria-hidden="true">|</span>
+      Custom Frames <span class="announcement-bar__sep" aria-hidden="true">|</span>
+      Personalised Gifts
+    </p>
+  </div>
+
+  <!-- =====================================================================
+       SECTION 02 — MAIN NAVIGATION (76-88px, sticky)
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <!-- Left: Brand Logo -->
+      <a href="#top" class="brand-logo" aria-label="New Foto India Color Lab Studio — Home">
+        <span class="brand-logo__main">NEW FOTO INDIA</span>
+        <span class="brand-logo__sub">COLOR LAB STUDIO &middot; BENGALURU</span>
+      </a>
+
+      <!-- Centre: Primary Navigation -->
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#top" class="nav-links__link" aria-current="page">Home</a></li>
+          <li><a href="#collections" class="nav-links__link">Photo Frames</a></li>
+          <li><a href="#god-frames" class="nav-links__link">God Frames</a></li>
+          <li><a href="#nature-frames" class="nav-links__link">Nature Frames</a></li>
+          <li><a href="#printing-services" class="nav-links__link">Photo Printing</a></li>
+          <li><a href="#custom-framing" class="nav-links__link">Custom Gifts</a></li>
+        </ul>
+      </nav>
+
+      <!-- Right: Search, Account, Cart & Contact -->
+      <div class="nav-actions">
+        <a href="#collections" class="nav-action" aria-label="Search collections">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <span class="nav-action__label">Search</span>
+        </a>
+
+        <a href="#footer" class="nav-action nav-action--account" aria-label="Account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"></path>
+          </svg>
+          <span class="nav-action__label">Account</span>
+        </a>
+
+        <a href="#best-sellers" class="nav-action" aria-label="Shopping Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="M6 7h12l-1 13H7L6 7z"></path>
+            <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+          </svg>
+          <span class="nav-action__label">Cart</span>
+          <span class="nav-cart-count" aria-live="polite">0</span>
+        </a>
+
+        <a href="#footer" class="nav-action nav-action--contact">
+          <span class="nav-action__label">Contact</span>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-navigation"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M3 7h18M3 12h18M3 17h18"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobile-navigation" class="mobile-menu" role="dialog" aria-label="Mobile navigation">
+    <ul class="mobile-menu__list">
+      <li><a href="#top" class="mobile-menu__link">Home</a></li>
+      <li><a href="#collections" class="mobile-menu__link">Photo Frames</a></li>
+      <li><a href="#god-frames" class="mobile-menu__link">God Frames</a></li>
+      <li><a href="#nature-frames" class="mobile-menu__link">Nature Frames</a></li>
+      <li><a href="#printing-services" class="mobile-menu__link">Photo Printing</a></li>
+      <li><a href="#custom-framing" class="mobile-menu__link">Custom Gifts</a></li>
+    </ul>
+    <div class="mobile-menu__utilities">
+      <a href="#footer" class="mobile-menu__util-btn">Account</a>
+      <a href="#footer" class="mobile-menu__util-btn">Contact Studio</a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- ===================================================================
+         SECTION 03 — CINEMATIC HERO BANNER (16:9, min 650px desktop)
+         =================================================================== -->
+    <section id="top" class="hero" aria-label="Featured showcase">
+      <div class="hero__media">
+        <!--
+          Supplied Hero GIF: Uses Camera_zooming_into_frames_a812129d_1080p.gif directly
+          with width/height attributes to prevent layout shift and automatic fallback
+          to the optimised static floating-frames image.
+        -->
+        <img
+          class="hero__gif"
+          src="assets/media/Camera_zooming_into_frames_a812129d_1080p.gif"
+          width="1920"
+          height="1080"
+          decoding="async"
+          fetchpriority="high"
+          onerror="this.onerror=null;this.src='assets/images/hero-floating-frames-fallback.jpg';"
+          alt="Floating God and Goddess gold photo frames and serene nature frames in warm studio lighting"
+        >
+      </div>
+      <div class="hero__overlay" aria-hidden="true"></div>
+
+      <div class="container hero__content">
+        <div class="hero__copy">
+          <span class="hero__eyebrow">BENGALURU'S ARCHIVAL PHOTO &amp; FRAMING ATELIER</span>
+          <h1 class="heading-hero hero__title">Your Memories. Beautifully Framed.</h1>
+          <p class="hero__subtitle">
+            Premium photo frames and personalised prints that bring your favourite moments to life.
+          </p>
+          <div class="hero__actions">
+            <a href="#collections" class="btn btn--gold">Shop Frames</a>
+            <a href="#custom-framing" class="btn btn--outline-light">Create Your Frame</a>
+          </div>
+        </div>
+      </div>
+
+      <a href="#brand-intro" class="hero__scroll-cue" aria-label="Scroll down to explore">
+        <span>Scroll</span>
+        <span class="hero__scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 04 — BRAND INTRODUCTION
+         =================================================================== -->
+    <section id="brand-intro" class="section">
+      <div class="container brand-intro__grid">
+        <figure class="brand-intro__media">
+          <img
+            src="assets/images/brand-atelier.jpg"
+            alt="New Foto India Color Lab Studio framing workbench in Bengaluru with champagne-gold mouldings, ivory mat boards, and fine-art prints"
+            loading="lazy"
+          >
+        </figure>
+
+        <div class="brand-intro__body">
+          <span class="eyebrow">THE ART OF FRAMING</span>
+          <h2 class="heading-section brand-intro__title">Every Picture Deserves a Beautiful Frame.</h2>
+          <p class="text-lead brand-intro__text">
+            Rooted in Bengaluru's rich visual heritage, <strong>New Foto India Color Lab Studio</strong> unites museum-grade archival color printing with bespoke hand-finished framing.
+          </p>
+          <p class="text-lead brand-intro__text">
+            Whether preserving sacred deity artworks, sweeping landscape photography, or intimate family heirlooms, every print is calibrated for gallery permanence and mounted in precision-mitered timber, brass, and crystal acrylic.
+          </p>
+
+          <div class="brand-intro__meta">
+            <div>
+              <p class="brand-intro__stat-num">100%</p>
+              <p class="brand-intro__stat-label">Acid-Free Archival Mats</p>
+            </div>
+            <div>
+              <p class="brand-intro__stat-num">12-Ink</p>
+              <p class="brand-intro__stat-label">Fine-Art Pigment Lab</p>
+            </div>
+            <div>
+              <p class="brand-intro__stat-num">Bespoke</p>
+              <p class="brand-intro__stat-label">Crafted in Bengaluru</p>
+            </div>
+          </div>
+
+          <div class="brand-intro__cta">
+            <a href="#custom-framing" class="text-link">Discover Our Craftsmanship</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 05 — SHOP BY COLLECTION (6-card category grid)
+         =================================================================== -->
+    <section id="collections" class="section section--ivory">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div class="section-header__copy">
+            <span class="eyebrow">CURATED CATEGORIES</span>
+            <h2 class="heading-section">Shop By Collection</h2>
+            <p class="section-header__desc">
+              Six signature collections tailored for sacred sanctuaries, contemporary interiors, and meaningful gifting.
+            </p>
+          </div>
+          <a href="#best-sellers" class="text-link">View Best Sellers</a>
+        </div>
+
+        <div class="collection-grid">
+          <a id="god-frames" href="#best-sellers" class="collection-card">
+            <div class="collection-card__media">
+              <img
+                src="assets/images/col-god-frames.jpg"
+                alt="God and Goddess Frames in brushed champagne-gold and rosewood gallery mouldings"
+                loading="lazy"
+              >
+            </div>
+            <div class="collection-card__body">
+              <h3 class="collection-card__title">God &amp; Goddess Frames</h3>
+              <span class="collection-card__count">Sacred Series</span>
+            </div>
+          </a>
+
+          <a id="nature-frames" href="#best-sellers" class="collection-card">
+            <div class="collection-card__media">
+              <img
+                src="assets/images/col-nature-frames.jpg"
+                alt="Nature and Landscape Frames featuring misty dawn mountain photography in walnut moulding"
+                loading="lazy"
+              >
+            </div>
+            <div class="collection-card__body">
+              <h3 class="collection-card__title">Nature &amp; Landscape Frames</h3>
+              <span class="collection-card__count">Fine-Art Editions</span>
+            </div>
+          </a>
+
+          <a href="#custom-framing" class="collection-card">
+            <div class="collection-card__media">
+              <img
+                src="assets/images/prod-heirloom-duo.jpg"
+                alt="Personalised Photo Frames crafted in solid teak and brass for family portraits"
+                loading="lazy"
+              >
+            </div>
+            <div class="collection-card__body">
+              <h3 class="collection-card__title">Personalised Photo Frames</h3>
+              <span class="collection-card__count">Custom Engraved</span>
+            </div>
+          </a>
+
+          <a href="#best-sellers" class="collection-card">
+            <div class="collection-card__media">
+              <img
+                src="assets/images/col-acrylic-frames.jpg"
+                alt="Diamond-polished Acrylic Photo Frames with brushed gold architectural standoffs"
+                loading="lazy"
+              >
+            </div>
+            <div class="collection-card__body">
+              <h3 class="collection-card__title">Acrylic Photo Frames</h3>
+              <span class="collection-card__count">Crystal Gallery</span>
+            </div>
+          </a>
+
+          <a href="#printing-services" class="collection-card">
+            <div class="collection-card__media">
+              <img
+                src="assets/images/col-canvas-prints.jpg"
+                alt="Archival matte Canvas Photo Prints in a slim charcoal floater frame"
+                loading="lazy"
+              >
+            </div>
+            <div class="collection-card__body">
+              <h3 class="collection-card__title">Canvas Photo Prints</h3>
+              <span class="collection-card__count">Museum Wrapped</span>
+            </div>
+          </a>
+
+          <a href="#customer-gallery" class="collection-card">
+            <div class="collection-card__media">
+              <img
+                src="assets/images/col-collage-frames.jpg"
+                alt="Symmetrical Collage and Mosaic Frames gallery wall set in matte charcoal and gold"
+                loading="lazy"
+              >
+            </div>
+            <div class="collection-card__body">
+              <h3 class="collection-card__title">Collage &amp; Mosaic Frames</h3>
+              <span class="collection-card__count">Curated Sets</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 06 — BEST SELLERS (4 columns desktop, 2 columns tablet/mobile)
+         =================================================================== -->
+    <section id="best-sellers" class="section">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div class="section-header__copy">
+            <span class="eyebrow">STUDIO FAVOURITES</span>
+            <h2 class="heading-section">Best Sellers</h2>
+            <p class="section-header__desc">
+              Our most sought-after archival frames and collector editions, finished to order in our Bengaluru lab.
+            </p>
+          </div>
+          <a href="#custom-framing" class="text-link">Need Custom Sizing?</a>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-card__media">
+              <img
+                src="assets/images/prod-ganesha-gold.jpg"
+                alt="Sacred Ganesha Rosewood and Champagne-Gold Fillet Frame"
+                loading="lazy"
+              >
+              <button type="button" class="product-card__quickview">Quick View</button>
+            </div>
+            <div class="product-card__content">
+              <span class="product-card__category">God &amp; Goddess Frames</span>
+              <h3 class="product-card__title">Sacred Ganesha Rosewood &amp; Gold Frame</h3>
+              <p class="product-card__price">&#8377;4,850</p>
+              <button type="button" class="btn btn--primary btn--sm product-card__cta" data-add-to-cart>
+                Add to Cart
+              </button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-card__media">
+              <img
+                src="assets/images/col-nature-frames.jpg"
+                alt="Western Ghats Dawn Walnut Gallery Frame with archival ivory mat"
+                loading="lazy"
+              >
+              <button type="button" class="product-card__quickview">Quick View</button>
+            </div>
+            <div class="product-card__content">
+              <span class="product-card__category">Nature &amp; Landscape</span>
+              <h3 class="product-card__title">Western Ghats Dawn Walnut Frame</h3>
+              <p class="product-card__price">&#8377;3,900</p>
+              <button type="button" class="btn btn--primary btn--sm product-card__cta" data-add-to-cart>
+                Add to Cart
+              </button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-card__media">
+              <img
+                src="assets/images/col-acrylic-frames.jpg"
+                alt="Crystal Acrylic Floating Frame with brushed brass standoffs"
+                loading="lazy"
+              >
+              <button type="button" class="product-card__quickview">Quick View</button>
+            </div>
+            <div class="product-card__content">
+              <span class="product-card__category">Acrylic Frames</span>
+              <h3 class="product-card__title">Crystal Acrylic Brass Standoff Frame</h3>
+              <p class="product-card__price">&#8377;2,750</p>
+              <button type="button" class="btn btn--primary btn--sm product-card__cta" data-add-to-cart>
+                Add to Cart
+              </button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-card__media">
+              <img
+                src="assets/images/prod-heirloom-duo.jpg"
+                alt="Heirloom Teak and Brass Personalised Portrait Frame"
+                loading="lazy"
+              >
+              <button type="button" class="product-card__quickview">Quick View</button>
+            </div>
+            <div class="product-card__content">
+              <span class="product-card__category">Personalised Frames</span>
+              <h3 class="product-card__title">Heirloom Teak &amp; Brass Portrait Frame</h3>
+              <p class="product-card__price">&#8377;3,450</p>
+              <button type="button" class="btn btn--primary btn--sm product-card__cta" data-add-to-cart>
+                Add to Cart
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 07 — CUSTOM FRAME EXPERIENCE
+         =================================================================== -->
+    <section id="custom-framing" class="section section--charcoal">
+      <div class="container custom-experience__grid">
+        <figure class="custom-experience__visual">
+          <img
+            src="assets/images/custom-frame-experience.jpg"
+            alt="Bespoke framing materials flatlay showing champagne-gold, walnut, and charcoal frame corner mouldings, archival mats, and anti-reflective glass"
+            loading="lazy"
+          >
+        </figure>
+
+        <div class="custom-experience__body">
+          <span class="eyebrow">BESPOKE FRAMING STUDIO</span>
+          <h2 class="heading-section custom-experience__title">Your Memories. Your Style. Your Frame.</h2>
+          <p class="text-lead custom-experience__desc">
+            Bring your photograph or digital file and collaborate with our framing specialists. Every detail is tailored to complement your artwork and living space.
+          </p>
+
+          <div class="custom-experience__list">
+            <div class="custom-experience__item">
+              <span class="custom-experience__item-title">Architectural Mouldings</span>
+              <span class="custom-experience__item-sub">Champagne gold, Burma teak, walnut &amp; matte ash</span>
+            </div>
+            <div class="custom-experience__item">
+              <span class="custom-experience__item-title">Museum Mat Boards</span>
+              <span class="custom-experience__item-sub">8-ply acid-free warm ivory, stone &amp; charcoal</span>
+            </div>
+            <div class="custom-experience__item">
+              <span class="custom-experience__item-title">Crystal Glazing</span>
+              <span class="custom-experience__item-sub">Anti-reflective &amp; UV-protective gallery glass</span>
+            </div>
+            <div class="custom-experience__item">
+              <span class="custom-experience__item-title">Engraved Brass Plates</span>
+              <span class="custom-experience__item-sub">Bespoke dedications for weddings &amp; gifting</span>
+            </div>
+          </div>
+
+          <div class="personalise-steps" aria-label="Personalisation steps">
+            <span class="personalise-steps__line" aria-hidden="true"></span>
+            <div class="personalise-step">
+              <span class="personalise-step__num">1</span>
+              <h3 class="personalise-step__title">Upload Your Photo</h3>
+              <p class="personalise-step__desc">Share your original photograph or bring prints to our studio.</p>
+            </div>
+            <div class="personalise-step">
+              <span class="personalise-step__num">2</span>
+              <h3 class="personalise-step__title">Choose Size &amp; Style</h3>
+              <p class="personalise-step__desc">Pair timber, brass, or acrylic mouldings with museum mats.</p>
+            </div>
+            <div class="personalise-step">
+              <span class="personalise-step__num">3</span>
+              <h3 class="personalise-step__title">Preview &amp; Place Order</h3>
+              <p class="personalise-step__desc">Approve proportions and finish before we craft your frame.</p>
+            </div>
+          </div>
+
+          <a href="#footer" class="btn btn--gold">Create Your Frame</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 08 — PHOTO PRINTING SERVICES
+         =================================================================== -->
+    <section id="printing-services" class="section section--ivory">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">PROFESSIONAL COLOR LAB</span>
+          <h2 class="heading-section">Photo Printing Services</h2>
+          <p class="section-header__desc">
+            Precision color-managed lab services for collectors, families, and studios across Bengaluru.
+          </p>
+        </div>
+
+        <div class="services-layout">
+          <div class="services-grid">
+            <article class="service-card">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                  <circle cx="8.5" cy="10.5" r="1.5"></circle>
+                  <path d="M21 16l-5-5-6 6-3-3-4 4"></path>
+                </svg>
+              </div>
+              <h3 class="service-card__title">Photo Printing</h3>
+              <p class="service-card__desc">
+                Rich archival luster, matte cotton rag, and metallic pigment prints calibrated for true-to-life skin tones.
+              </p>
+            </article>
+
+            <article class="service-card">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5v-13z"></path>
+                  <path d="M8 7h7M8 11h5"></path>
+                </svg>
+              </div>
+              <h3 class="service-card__title">Digital Photo Albums</h3>
+              <p class="service-card__desc">
+                Hand-bound Italian linen and leatherette lay-flat albums crafted for weddings, milestones, and travel stories.
+              </p>
+            </article>
+
+            <article class="service-card">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                  <circle cx="12" cy="10" r="2.5"></circle>
+                  <path d="M7.5 17.5c.8-2 2.4-3 4.5-3s3.7 1 4.5 3"></path>
+                </svg>
+              </div>
+              <h3 class="service-card__title">Passport &amp; Visa Photos</h3>
+              <p class="service-card__desc">
+                Immediate studio-lit biometric portraits meeting exact Indian, US, Schengen, UK, and global visa specifications.
+              </p>
+            </article>
+
+            <article class="service-card">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M12 3v3M12 18v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M3 12h3M18 12h3"></path>
+                  <circle cx="12" cy="12" r="4"></circle>
+                </svg>
+              </div>
+              <h3 class="service-card__title">Old Photo Restoration</h3>
+              <p class="service-card__desc">
+                Delicate digital repair of faded, torn, or silvered vintage family photographs while preserving authentic character.
+              </p>
+            </article>
+
+            <article class="service-card">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"></path>
+                </svg>
+              </div>
+              <h3 class="service-card__title">Wedding Prints</h3>
+              <p class="service-card__desc">
+                Museum-bordered fine-art portrait prints and reception display pieces colour-graded for timeless warmth.
+              </p>
+            </article>
+
+            <article class="service-card">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                </svg>
+              </div>
+              <h3 class="service-card__title">Enlargements</h3>
+              <p class="service-card__desc">
+                Large-format exhibition prints up to 44 inches wide with crisp micro-contrast and seamless dry-mounting.
+              </p>
+            </article>
+          </div>
+
+          <div class="services-showcase">
+            <figure class="services-showcase__figure" data-parallax>
+              <img
+                src="assets/images/service-album.jpg"
+                alt="Handcrafted lay-flat linen wedding photo album displayed open on ivory travertine"
+                loading="lazy"
+              >
+            </figure>
+            <figure class="services-showcase__figure" data-parallax>
+              <img
+                src="assets/images/service-prints.jpg"
+                alt="Fanned stack of museum cotton-rag fine-art photographic prints with brass loupe and color calibration card"
+                loading="lazy"
+              >
+            </figure>
+          </div>
+        </div>
+
+        <div class="lab-workflow" aria-label="How our studio workflow works">
+          <div class="lab-workflow__header">
+            <span class="eyebrow">HOW IT WORKS</span>
+          </div>
+          <div class="lab-workflow__track">
+            <span class="lab-workflow__line" aria-hidden="true"></span>
+            <div class="lab-workflow__step">
+              <span class="lab-workflow__dot" aria-hidden="true"></span>
+              <h3 class="lab-workflow__title">1. Select Service</h3>
+              <p class="lab-workflow__desc">Choose archival printing, restoration, album binding, or framing.</p>
+            </div>
+            <div class="lab-workflow__step">
+              <span class="lab-workflow__dot" aria-hidden="true"></span>
+              <h3 class="lab-workflow__title">2. Share Your Files</h3>
+              <p class="lab-workflow__desc">Send high-resolution images or visit our Bengaluru studio.</p>
+            </div>
+            <div class="lab-workflow__step">
+              <span class="lab-workflow__dot" aria-hidden="true"></span>
+              <h3 class="lab-workflow__title">3. Colour &amp; Proof Check</h3>
+              <p class="lab-workflow__desc">Our lab technicians calibrate tonal balance and crop safety.</p>
+            </div>
+            <div class="lab-workflow__step">
+              <span class="lab-workflow__dot" aria-hidden="true"></span>
+              <h3 class="lab-workflow__title">4. Studio Collection or Delivery</h3>
+              <p class="lab-workflow__desc">Receive your finished piece carefully packed for display.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 09 — WHY CHOOSE US (Four concise trust points)
+         =================================================================== -->
+    <section id="why-choose-us" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">THE NEW FOTO INDIA STANDARD</span>
+          <h2 class="heading-section">Why Discerning Clients Choose Us</h2>
+        </div>
+
+        <div class="trust-grid">
+          <article class="trust-item">
+            <span class="trust-item__num">01</span>
+            <h3 class="trust-item__title">Premium Print Quality</h3>
+            <p class="trust-item__desc">
+              ICC-calibrated 12-colour archival pigment printing on cotton rag and lustre papers built to resist fading for decades.
+            </p>
+          </article>
+
+          <article class="trust-item">
+            <span class="trust-item__num">02</span>
+            <h3 class="trust-item__title">Beautiful Frame Finishing</h3>
+            <p class="trust-item__desc">
+              Seamless mitered corners, hand-burnished champagne-gold fillets, and dust-sealed gallery backings on every piece.
+            </p>
+          </article>
+
+          <article class="trust-item">
+            <span class="trust-item__num">03</span>
+            <h3 class="trust-item__title">Personalised Designs</h3>
+            <p class="trust-item__desc">
+              One-on-one consultations to match frame profiles, mat proportions, and brass engravings to your interiors and gifts.
+            </p>
+          </article>
+
+          <article class="trust-item">
+            <span class="trust-item__num">04</span>
+            <h3 class="trust-item__title">Professional Photo Lab Services</h3>
+            <p class="trust-item__desc">
+              End-to-end in-house colour lab in Bengaluru for instant passport prints, heirloom restorations, and exhibition enlargements.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 10 — CUSTOMER GALLERY (Masonry-style layout)
+         =================================================================== -->
+    <section id="customer-gallery" class="section section--surface">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow">IN COLLECTOR HOMES</span>
+          <h2 class="heading-section">Customer Gallery</h2>
+          <p class="section-header__desc">
+            A glimpse at commissioned framing, sacred altar pieces, and bespoke print installations crafted in our studio.
+          </p>
+        </div>
+
+        <div class="masonry-gallery">
+          <figure class="masonry-gallery__item">
+            <button
+              type="button"
+              class="masonry-gallery__trigger"
+              data-lightbox-src="assets/images/gallery-installation-1.jpg"
+              data-lightbox-alt="Custom champagne-gold framed Ganesha artwork installed in a Bengaluru residence foyer"
+              data-lightbox-caption="Indiranagar Residence &middot; Sacred Gold Frame"
+            >
+              <img
+                src="assets/images/gallery-installation-1.jpg"
+                alt="Custom champagne-gold framed Ganesha artwork installed in a Bengaluru residence foyer"
+                loading="lazy"
+              >
+            </button>
+            <figcaption class="masonry-gallery__caption">Indiranagar Residence &middot; Sacred Gold Frame</figcaption>
+          </figure>
+
+          <figure class="masonry-gallery__item">
+            <button
+              type="button"
+              class="masonry-gallery__trigger"
+              data-lightbox-src="assets/images/service-album.jpg"
+              data-lightbox-alt="Linen-bound wedding photo album opened to ceremony spreads"
+              data-lightbox-caption="Heirloom Linen Album &middot; Lay-Flat Edition"
+            >
+              <img
+                src="assets/images/service-album.jpg"
+                alt="Linen-bound wedding photo album opened to ceremony spreads"
+                loading="lazy"
+              >
+            </button>
+            <figcaption class="masonry-gallery__caption">Heirloom Linen Album &middot; Lay-Flat Edition</figcaption>
+          </figure>
+
+          <figure class="masonry-gallery__item">
+            <button
+              type="button"
+              class="masonry-gallery__trigger"
+              data-lightbox-src="assets/images/col-nature-frames.jpg"
+              data-lightbox-alt="Walnut and champagne-gold fillet landscape print mounted above travertine plinth"
+              data-lightbox-caption="Sadashivanagar Study &middot; Walnut Landscape"
+            >
+              <img
+                src="assets/images/col-nature-frames.jpg"
+                alt="Walnut and champagne-gold fillet landscape print mounted above travertine plinth"
+                loading="lazy"
+              >
+            </button>
+            <figcaption class="masonry-gallery__caption">Sadashivanagar Study &middot; Walnut Landscape</figcaption>
+          </figure>
+
+          <figure class="masonry-gallery__item">
+            <button
+              type="button"
+              class="masonry-gallery__trigger"
+              data-lightbox-src="assets/images/service-prints.jpg"
+              data-lightbox-alt="Museum cotton rag print batch inspected with brass loupe"
+              data-lightbox-caption="Color Lab Proofing &middot; Cotton Rag Prints"
+            >
+              <img
+                src="assets/images/service-prints.jpg"
+                alt="Museum cotton rag print batch inspected with brass loupe"
+                loading="lazy"
+              >
+            </button>
+            <figcaption class="masonry-gallery__caption">Color Lab Proofing &middot; Cotton Rag Prints</figcaption>
+          </figure>
+
+          <figure class="masonry-gallery__item">
+            <button
+              type="button"
+              class="masonry-gallery__trigger"
+              data-lightbox-src="assets/images/col-canvas-prints.jpg"
+              data-lightbox-alt="Large coastal canvas print in slim charcoal floater frame"
+              data-lightbox-caption="Koramangala Living &middot; Floater Canvas"
+            >
+              <img
+                src="assets/images/col-canvas-prints.jpg"
+                alt="Large coastal canvas print in slim charcoal floater frame"
+                loading="lazy"
+              >
+            </button>
+            <figcaption class="masonry-gallery__caption">Koramangala Living &middot; Floater Canvas</figcaption>
+          </figure>
+
+          <figure class="masonry-gallery__item">
+            <button
+              type="button"
+              class="masonry-gallery__trigger"
+              data-lightbox-src="assets/images/custom-frame-experience.jpg"
+              data-lightbox-alt="Custom corner moulding and archival mat board pairing session"
+              data-lightbox-caption="Bespoke Studio Pairing &middot; Brass &amp; Walnut"
+            >
+              <img
+                src="assets/images/custom-frame-experience.jpg"
+                alt="Custom corner moulding and archival mat board pairing session"
+                loading="lazy"
+              >
+            </button>
+            <figcaption class="masonry-gallery__caption">Bespoke Studio Pairing &middot; Brass &amp; Walnut</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accessible Gallery Lightbox -->
+    <div id="gallery-lightbox" class="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Gallery image viewer" aria-hidden="true">
+      <div class="gallery-lightbox__dialog">
+        <button type="button" class="gallery-lightbox__close" aria-label="Close lightbox">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+        <button type="button" class="gallery-lightbox__nav gallery-lightbox__nav--prev" aria-label="Previous image">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"></path>
+          </svg>
+        </button>
+        <img src="assets/images/gallery-installation-1.jpg" alt="" class="gallery-lightbox__img">
+        <button type="button" class="gallery-lightbox__nav gallery-lightbox__nav--next" aria-label="Next image">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M9 18l6-6-6-6"></path>
+          </svg>
+        </button>
+        <p class="gallery-lightbox__caption"></p>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         SECTION 11 — CUSTOMER REVIEWS
+         =================================================================== -->
+    <section id="reviews" class="section">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow">CLIENT WORDS</span>
+          <h2 class="heading-section">Trusted Across Bengaluru</h2>
+        </div>
+
+        <div class="reviews-grid" id="reviews-carousel">
+          <article class="review-card" data-review-page="0">
+            <div>
+              <div class="review-card__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <blockquote class="review-card__quote">
+                &ldquo;The rosewood and champagne-gold Ganesha frame elevated our entire foyer. The archival print detail and mitered finish feel truly gallery-grade.&rdquo;
+              </blockquote>
+            </div>
+            <footer class="review-card__author">
+              <p class="review-card__name">Ananya Deshpande</p>
+              <p class="review-card__meta">Indiranagar, Bengaluru &middot; God &amp; Goddess Frame</p>
+            </footer>
+          </article>
+
+          <article class="review-card" data-review-page="0">
+            <div>
+              <div class="review-card__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <blockquote class="review-card__quote">
+                &ldquo;They restored my grandparents' 1968 wedding portrait without losing its natural film grain, then framed it in solid teak. An emotional treasure for our family.&rdquo;
+              </blockquote>
+            </div>
+            <footer class="review-card__author">
+              <p class="review-card__name">Raghavendra Rao</p>
+              <p class="review-card__meta">Jayanagar, Bengaluru &middot; Photo Restoration &amp; Custom Frame</p>
+            </footer>
+          </article>
+
+          <article class="review-card" data-review-page="0">
+            <div>
+              <div class="review-card__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <blockquote class="review-card__quote">
+                &ldquo;Consistent skin tones, crisp matte papers, and spotless anti-reflective glass. New Foto India is our go-to lab for every architectural and wedding print.&rdquo;
+              </blockquote>
+            </div>
+            <footer class="review-card__author">
+              <p class="review-card__name">Meera Krishnan</p>
+              <p class="review-card__meta">Sadashivanagar, Bengaluru &middot; Fine-Art Enlargements</p>
+            </footer>
+          </article>
+
+          <article class="review-card is-hidden" data-review-page="1">
+            <div>
+              <div class="review-card__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <blockquote class="review-card__quote">
+                &ldquo;Our linen-bound wedding album and matching acrylic tabletop prints arrived immaculately packed. Every shadow and silk highlight printed true to life.&rdquo;
+              </blockquote>
+            </div>
+            <footer class="review-card__author">
+              <p class="review-card__name">Karthik &amp; Divya</p>
+              <p class="review-card__meta">Whitefield, Bengaluru &middot; Wedding Album &amp; Acrylic</p>
+            </footer>
+          </article>
+
+          <article class="review-card is-hidden" data-review-page="1">
+            <div>
+              <div class="review-card__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <blockquote class="review-card__quote">
+                &ldquo;Thoughtful guidance on mat widths and frame profiles. The 2&times;2 charcoal collage set turned our stairwell into a calm personal gallery.&rdquo;
+              </blockquote>
+            </div>
+            <footer class="review-card__author">
+              <p class="review-card__name">Siddharth Menon</p>
+              <p class="review-card__meta">Koramangala, Bengaluru &middot; Collage Wall Set</p>
+            </footer>
+          </article>
+
+          <article class="review-card is-hidden" data-review-page="1">
+            <div>
+              <div class="review-card__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <blockquote class="review-card__quote">
+                &ldquo;Fast, courteous studio service for visa portraits and bespoke anniversary gifting with engraved brass nameplates.&rdquo;
+              </blockquote>
+            </div>
+            <footer class="review-card__author">
+              <p class="review-card__name">Priya Venkatesh</p>
+              <p class="review-card__meta">Marathahalli, Bengaluru &middot; Personalised Gift Frame</p>
+            </footer>
+          </article>
+        </div>
+
+        <div class="reviews-controls" aria-label="Customer reviews pagination">
+          <button type="button" class="reviews-control-btn" id="reviews-prev" aria-label="Previous reviews">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+          </button>
+          <div class="reviews-dots">
+            <button type="button" class="reviews-dot is-active" data-review-dot="0" aria-label="Show review group 1"></button>
+            <button type="button" class="reviews-dot" data-review-dot="1" aria-label="Show review group 2"></button>
+          </div>
+          <button type="button" class="reviews-control-btn" id="reviews-next" aria-label="Next reviews">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M9 18l6-6-6-6"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 12 — FINAL CALL TO ACTION
+         =================================================================== -->
+    <section class="final-cta" aria-label="Explore our collection">
+      <img
+        src="assets/images/cta-timeless-wall.jpg"
+        alt="Luxury residence wall lit with brass gallery fixtures illuminating three framed fine-art prints"
+        class="final-cta__bg"
+        loading="lazy"
+      >
+      <div class="final-cta__overlay" aria-hidden="true"></div>
+
+      <div class="container final-cta__content">
+        <span class="eyebrow" style="color: var(--color-gold-light);">CRAFTED FOR GENERATIONS</span>
+        <h2 class="heading-section final-cta__title">Turn Your Favourite Moments Into Timeless Memories.</h2>
+        <span class="final-cta__rule" aria-hidden="true"></span>
+        <a href="#collections" class="btn btn--gold">Explore Our Collection</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       SECTION 13 — FOOTER
+       ===================================================================== -->
+  <footer id="footer" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="brand-logo" aria-label="New Foto India Color Lab Studio">
+            <span class="brand-logo__main">NEW FOTO INDIA</span>
+            <span class="brand-logo__sub">COLOR LAB STUDIO &middot; BENGALURU</span>
+          </a>
+          <p class="footer-brand__desc">
+            Bengaluru's fine-art colour lab, bespoke picture framing atelier, and personalised gifting destination — turning cherished photographs into lasting heirlooms.
+          </p>
+          <div class="footer-socials">
+            <a href="#footer" class="footer-social-pill" aria-label="Follow New Foto India on Instagram">
+              Instagram
+            </a>
+            <a href="#footer" class="footer-social-pill" aria-label="Message New Foto India on WhatsApp">
+              WhatsApp Studio
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="#top">Home</a></li>
+            <li><a href="#brand-intro">Our Atelier</a></li>
+            <li><a href="#best-sellers">Best Sellers</a></li>
+            <li><a href="#custom-framing">Custom Framing</a></li>
+            <li><a href="#customer-gallery">Customer Gallery</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Shop Categories</h3>
+          <ul class="footer-links">
+            <li><a href="#god-frames">God &amp; Goddess Frames</a></li>
+            <li><a href="#nature-frames">Nature &amp; Landscape Frames</a></li>
+            <li><a href="#collections">Personalised Frames</a></li>
+            <li><a href="#collections">Acrylic Photo Frames</a></li>
+            <li><a href="#collections">Canvas &amp; Collage Sets</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Photo Services</h3>
+          <ul class="footer-links">
+            <li><a href="#printing-services">Archival Photo Printing</a></li>
+            <li><a href="#printing-services">Digital Photo Albums</a></li>
+            <li><a href="#printing-services">Passport &amp; Visa Photos</a></li>
+            <li><a href="#printing-services">Old Photo Restoration</a></li>
+            <li><a href="#printing-services">Wedding Prints &amp; Enlargements</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Bengaluru Studio</h3>
+          <ul class="footer-links">
+            <li class="footer-contact__item">
+              100 Feet Road, Indiranagar<br>
+              Bengaluru, Karnataka 560038
+            </li>
+            <li class="footer-contact__item">
+              Mon &ndash; Sat: 10:00 AM &ndash; 8:30 PM<br>
+              Sun: 11:00 AM &ndash; 6:30 PM
+            </li>
+            <li><a href="tel:+918041234567">+91 80 4123 4567</a></li>
+            <li><a href="mailto:studio@newfotoindia.in">studio@newfotoindia.in</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 New Foto India Color Lab Studio, Bengaluru. All rights reserved.</p>
+        <button type="button" class="motion-toggle-btn" id="motion-toggle" aria-pressed="false">
+          Animations: On
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lenis Smooth Scroll + GSAP ScrollTrigger (with native fallback in scripts/main.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="scripts/main.js" defer></script>
+</body>
+</html>

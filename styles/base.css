@@ -1,0 +1,389 @@
+/* ==========================================================================
+   NEW FOTO INDIA COLOR LAB STUDIO — BASE LAYOUT, TYPOGRAPHY & PRIMITIVES
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: var(--leading-body);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+img,
+picture,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote {
+  margin: 0;
+}
+
+/* Accessible Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* Skip Link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 1000;
+  padding: 12px 20px;
+  background: var(--color-bg-charcoal);
+  color: var(--color-text-on-dark);
+  font-size: var(--text-btn);
+}
+
+.skip-link:focus {
+  left: 16px;
+  top: 16px;
+}
+
+/* Container System (1280px max, 72px desktop / 36px tablet / 24px mobile) */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad-desktop);
+}
+
+@media (max-width: 1024px) {
+  .container {
+    padding-inline: var(--container-pad-tablet);
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-inline: var(--container-pad-mobile);
+  }
+}
+
+/* Section Rhythm */
+.section {
+  padding-block: var(--section-py-desktop);
+}
+
+.section--ivory {
+  background-color: var(--color-bg-ivory);
+}
+
+.section--surface {
+  background-color: var(--color-bg-surface);
+}
+
+.section--charcoal {
+  background-color: var(--color-bg-charcoal);
+  color: var(--color-text-on-dark);
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding-block: var(--section-py-mobile);
+  }
+}
+
+/* Typography Roles */
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-gold-hover);
+  margin-bottom: var(--space-3);
+}
+
+.section--charcoal .eyebrow {
+  color: var(--color-gold-light);
+}
+
+.heading-hero {
+  font-family: var(--font-heading);
+  font-size: var(--text-hero);
+  font-weight: 500;
+  line-height: var(--leading-hero);
+  letter-spacing: var(--tracking-tight);
+}
+
+.heading-section {
+  font-family: var(--font-heading);
+  font-size: var(--text-h2);
+  font-weight: 500;
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text-primary);
+}
+
+.section--charcoal .heading-section {
+  color: var(--color-text-on-dark);
+}
+
+.heading-sub {
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+  font-weight: 500;
+  line-height: var(--leading-sub);
+}
+
+.text-lead {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 640px;
+  margin-bottom: var(--space-8);
+}
+
+.section-header--center {
+  align-items: center;
+  text-align: center;
+  margin-inline: auto;
+}
+
+.section-header__desc {
+  margin-top: var(--space-3);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+}
+
+.section-header--split {
+  max-width: none;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-5);
+}
+
+.section-header--split .section-header__copy {
+  max-width: 580px;
+}
+
+@media (max-width: 768px) {
+  .section-header {
+    margin-bottom: var(--space-6);
+  }
+
+  .section-header--split {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+}
+
+/* Buttons (48-54px height, 13-15px medium weight, consistent radius) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--btn-height);
+  padding: 0 28px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-btn);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background-color var(--motion-btn) var(--ease-luxury),
+    border-color var(--motion-btn) var(--ease-luxury),
+    color var(--motion-btn) var(--ease-luxury),
+    transform var(--motion-btn) var(--ease-luxury);
+}
+
+.btn:hover {
+  transform: translateY(-1.5px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn--primary {
+  background-color: var(--color-bg-charcoal);
+  color: var(--color-text-on-dark);
+  border: 1px solid var(--color-bg-charcoal);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-gold-hover);
+  border-color: var(--color-gold-hover);
+  color: #FFFFFF;
+}
+
+.btn--gold {
+  background-color: var(--color-gold);
+  color: var(--color-bg-charcoal-deep);
+  border: 1px solid var(--color-gold);
+}
+
+.btn--gold:hover {
+  background-color: var(--color-gold-light);
+  border-color: var(--color-gold-light);
+}
+
+.btn--outline-dark {
+  background-color: transparent;
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-medium);
+}
+
+.btn--outline-dark:hover {
+  border-color: var(--color-bg-charcoal);
+  background-color: var(--color-bg-charcoal);
+  color: var(--color-text-on-dark);
+}
+
+.btn--outline-light {
+  background-color: rgba(26, 25, 23, 0.35);
+  color: var(--color-text-on-dark);
+  border: 1px solid rgba(247, 244, 238, 0.55);
+  backdrop-filter: blur(6px);
+}
+
+.btn--outline-light:hover {
+  background-color: var(--color-text-on-dark);
+  border-color: var(--color-text-on-dark);
+  color: var(--color-bg-charcoal);
+}
+
+.btn--sm {
+  min-height: var(--btn-height-sm);
+  padding: 0 20px;
+  font-size: 0.8125rem;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-btn);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+  border-bottom: 1px solid var(--color-gold);
+  padding-bottom: 4px;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.text-link:hover {
+  color: var(--color-gold-hover);
+  border-color: var(--color-bg-charcoal);
+}
+
+/* Reduced-Motion & No-Animation Accessibility Override */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .btn:hover {
+    transform: none;
+  }
+}
+
+html.no-animations {
+  scroll-behavior: auto;
+}
+
+html.no-animations *,
+html.no-animations *::before,
+html.no-animations *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html.no-animations .btn:hover {
+  transform: none;
+}
