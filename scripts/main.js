@@ -17,6 +17,44 @@
   var motionToggleBtn = document.getElementById('motion-toggle');
   var cartCount = 0;
 
+  var openingIntro = document.getElementById('opening-intro');
+  var openingVideo = document.getElementById('opening-intro-video');
+
+  if (openingIntro && openingVideo) {
+    var introDismissed = false;
+    var introTimer = 0;
+    var introFailSafe = 0;
+
+    function dismissOpeningIntro() {
+      if (introDismissed) return;
+      introDismissed = true;
+      window.clearTimeout(introTimer);
+      window.clearTimeout(introFailSafe);
+      openingVideo.pause();
+      openingIntro.classList.add('is-exiting');
+      window.setTimeout(function () {
+        if (openingIntro.parentNode) openingIntro.parentNode.removeChild(openingIntro);
+      }, 750);
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      dismissOpeningIntro();
+    } else {
+      openingVideo.muted = true;
+      openingVideo.volume = 0;
+      openingVideo.addEventListener('playing', function () {
+        if (!introTimer) introTimer = window.setTimeout(dismissOpeningIntro, 6000);
+      }, { once: true });
+      openingVideo.addEventListener('error', dismissOpeningIntro, { once: true });
+      introFailSafe = window.setTimeout(dismissOpeningIntro, 10000);
+
+      var openingPlayback = openingVideo.play();
+      if (openingPlayback && typeof openingPlayback.catch === 'function') {
+        openingPlayback.catch(dismissOpeningIntro);
+      }
+    }
+  }
+
   /* ------------------------------------------------------------------------
      1. REDUCED MOTION & ACCESSIBILITY PREFERENCE
      ------------------------------------------------------------------------ */
@@ -192,6 +230,225 @@
     });
   }
 
+  /* Scroll position drives the customer gallery spiral. */
+  (function initCustomerGalleryVortex() {
+    var section = document.querySelector('[data-gallery-vortex]');
+    if (!section) return;
+    var stage = section.querySelector('.gallery-vortex__stage');
+    var cards = Array.prototype.slice.call(section.querySelectorAll('[data-vortex-card]'));
+    var counter = section.querySelector('[data-vortex-counter]');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var position = 0;
+    var target = 0;
+    var raf = 0;
+    var active = true;
+
+    function clamp(value,min,max) { return Math.max(min,Math.min(max,value)); }
+    function render() {
+      raf = 0;
+      var bounds = section.getBoundingClientRect();
+      var runway = Math.max(1, section.offsetHeight - window.innerHeight);
+      target = clamp((-bounds.top / runway) * (cards.length - 1), 0, cards.length - 1);
+      if (reduced) position = target;
+      else position += (target - position) * .13;
+
+      var nearest = Math.round(position);
+      cards.forEach(function(card,index) {
+        var delta = index - position;
+        var distance = Math.abs(delta);
+        var theta = delta * .68;
+        var x = Math.sin(theta) * 21 + delta * 14;
+        var y = -Math.sin(theta) * 10 - distance * 2;
+        var z = -distance * 190;
+        var rotate = delta * -13;
+        var scale = Math.max(.56,1 - distance * .105);
+        var opacity = Math.max(.12,1 - distance * .28);
+        card.style.transform = 'translate3d(calc(-50% + '+x+'%),calc(-50% + '+y+'%),'+z+'px) rotateY('+rotate+'deg) rotateZ('+(delta * -1.5)+'deg) scale('+scale+')';
+        card.style.opacity = String(opacity);
+        card.style.zIndex = String(100 - Math.round(distance * 10));
+        card.style.pointerEvents = distance < 1.65 ? 'auto' : 'none';
+        card.setAttribute('aria-current', index === nearest ? 'true' : 'false');
+      });
+      if (counter) counter.textContent = String(nearest+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
+      if (!reduced && active && Math.abs(target-position) > .002) raf = window.requestAnimationFrame(render);
+    }
+    function schedule() { if (!raf && active) raf = window.requestAnimationFrame(render); }
+    window.addEventListener('scroll',schedule,{passive:true});
+    window.addEventListener('resize',schedule,{passive:true});
+    stage.addEventListener('keydown',function(event) {
+      var direction = 0;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown' || event.key === 'PageDown') direction = 1;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowUp' || event.key === 'PageUp') direction = -1;
+      if (!direction) return;
+      event.preventDefault();
+      var nextIndex = clamp(Math.round(target)+direction,0,cards.length-1);
+      var destination = section.offsetTop + nextIndex * window.innerHeight * .46;
+      window.scrollTo({top:destination,behavior:reduced?'auto':'smooth'});
+    });
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function(entries) {
+        active = !!entries[0].isIntersecting;
+        if (active) schedule();
+        else if (raf) { window.cancelAnimationFrame(raf); raf=0; }
+      },{rootMargin:'100px'});
+      observer.observe(section);
+    }
+    schedule();
+  })();
+
+  /* ------------------------------------------------------------------------
+     BEST SELLER SELECTOR (photo products, Aero Drift inspired motion)
+     ------------------------------------------------------------------------ */
+  (function initBestSellerSelector() {
+    var selector = document.querySelector('[data-product-selector]');
+    if (!selector) return;
+
+    var slides = Array.prototype.slice.call(selector.querySelectorAll('[data-product-slide]'));
+    var thumbs = Array.prototype.slice.call(selector.querySelectorAll('[data-product-thumb]'));
+    var prev = selector.querySelector('[data-product-prev]');
+    var next = selector.querySelector('[data-product-next]');
+    var backdrop = selector.querySelector('.product-selector__backdrop');
+    var current = 0;
+    var busy = false;
+    var queued = null;
+    var wheelLast = 0;
+    var wheelDirection = 0;
+    var autoplayTimer = null;
+    var autoplayStart = null;
+    var autoplayStopped = false;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var pointerStart = null;
+
+    function stopAutoplay() {
+      autoplayStopped = true;
+      if (autoplayTimer) window.clearInterval(autoplayTimer);
+      if (autoplayStart) window.clearTimeout(autoplayStart);
+      autoplayTimer = null;
+      autoplayStart = null;
+    }
+
+    function setCurrent(index) {
+      current = index;
+      selector.closest('#best-sellers').setAttribute('data-product-current', String(index));
+      if (backdrop && slides[index]) backdrop.textContent = slides[index].getAttribute('data-product-short') || '';
+      thumbs.forEach(function (thumb, thumbIndex) {
+        var selected = thumbIndex === index;
+        thumb.classList.toggle('is-selected', selected);
+        thumb.setAttribute('aria-pressed', selected ? 'true' : 'false');
+      });
+    }
+
+    function showSlide(index, automatic) {
+      index = Math.max(0, Math.min(slides.length - 1, index));
+      if (index === current || !slides[index]) return;
+      if (busy) { queued = index; return; }
+
+      var oldIndex = current;
+      var oldSlide = slides[oldIndex];
+      var newSlide = slides[index];
+      var direction = index > oldIndex ? 1 : -1;
+      var section = selector.closest('#best-sellers');
+      var startClass = 'is-entering';
+
+      if (!automatic) stopAutoplay();
+      busy = true;
+      section.setAttribute('data-product-direction', direction > 0 ? 'next' : 'previous');
+      oldSlide.classList.remove('is-current');
+      oldSlide.classList.add('is-leaving');
+      oldSlide.setAttribute('aria-hidden', 'true');
+      newSlide.hidden = false;
+      newSlide.removeAttribute('aria-hidden');
+
+      if (reduced) {
+        oldSlide.hidden = true;
+        oldSlide.classList.remove('is-leaving');
+        newSlide.classList.add('is-current');
+        setCurrent(index);
+        busy = false;
+        return;
+      }
+
+      newSlide.classList.add(startClass);
+      void newSlide.offsetWidth;
+      setCurrent(index);
+
+      window.setTimeout(function () {
+        oldSlide.hidden = true;
+        oldSlide.classList.remove('is-leaving');
+      }, 380);
+
+      window.setTimeout(function () {
+        newSlide.classList.remove(startClass);
+        newSlide.classList.add('is-current');
+        busy = false;
+        if (queued !== null) {
+          var queuedIndex = queued;
+          queued = null;
+          if (queuedIndex !== current) showSlide(queuedIndex);
+        }
+      }, 1220);
+    }
+
+    function step(direction) { showSlide(current + direction); }
+
+    if (prev) prev.addEventListener('click', function () { stopAutoplay(); step(-1); });
+    if (next) next.addEventListener('click', function () { stopAutoplay(); step(1); });
+    thumbs.forEach(function (thumb) {
+      thumb.addEventListener('click', function () {
+        stopAutoplay();
+        showSlide(Number(thumb.getAttribute('data-product-thumb')));
+      });
+    });
+
+    selector.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowLeft') { event.preventDefault(); stopAutoplay(); step(-1); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); stopAutoplay(); step(1); }
+    });
+
+    selector.addEventListener('wheel', function (event) {
+      var delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+      if (Math.abs(delta) < 4) return;
+      event.preventDefault();
+      event.stopPropagation();
+      stopAutoplay();
+      var now = Date.now();
+      var direction = delta > 0 ? 1 : -1;
+      if (now - wheelLast > 260 || direction !== wheelDirection) {
+        step(direction);
+        wheelDirection = direction;
+      }
+      wheelLast = now;
+    }, { passive: false });
+
+    selector.addEventListener('pointerdown', function (event) {
+      if (event.pointerType === 'touch') pointerStart = { x: event.clientX, y: event.clientY };
+    });
+    selector.addEventListener('pointerup', function (event) {
+      if (!pointerStart) return;
+      var dx = event.clientX - pointerStart.x;
+      var dy = event.clientY - pointerStart.y;
+      pointerStart = null;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+        stopAutoplay();
+        step(dx < 0 ? 1 : -1);
+      }
+    });
+
+    document.addEventListener('pointerdown', stopAutoplay, { once: true });
+    document.addEventListener('keydown', stopAutoplay, { once: true });
+    window.addEventListener('scroll', stopAutoplay, { once: true, passive: true });
+
+    if (!reduced) {
+      autoplayStart = window.setTimeout(function () {
+        if (autoplayStopped) return;
+        autoplayTimer = window.setInterval(function () {
+          var nextIndex = current === slides.length - 1 ? 0 : current + 1;
+          showSlide(nextIndex, true);
+        }, 4200);
+      }, 6500);
+    }
+  })();
+
   /* ------------------------------------------------------------------------
      6. CUSTOMER REVIEWS CAROUSEL (Section I — calm, readable transitions)
      ------------------------------------------------------------------------ */
@@ -363,15 +620,7 @@
     var gsap = window.gsap;
     gsap.registerPlugin(window.ScrollTrigger);
 
-    // Subtle Hero Copy Entrance (never competing with the floating-frame GIF)
-    gsap.from('.hero__eyebrow, .hero__title, .hero__subtitle, .hero__actions', {
-      y: 16,
-      opacity: 0,
-      duration: 0.72,
-      stagger: 0.09,
-      ease: 'power3.out',
-      clearProps: 'transform,opacity'
-    });
+    // The image-only hero needs no text entrance animation.
 
     mmContext = gsap.matchMedia();
 

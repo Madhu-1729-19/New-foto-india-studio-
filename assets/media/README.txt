@@ -1,6 +1,7 @@
-Place the supplied hero GIF file directly in this folder:
+The supplied camera-zoom video is used as the silent six-second opening intro.
 
-  d:\studio website\assets\media\Camera_zooming_into_frames_a812129d_1080p.gif
+  assets/media/intro-frames.mp4
 
-If the GIF file is not yet placed here, index.html automatically falls back to:
-  assets/images/hero-floating-frames-fallback.jpg
+The image-only hero banner shown after the intro is stored at:
+
+  assets/images/colourlab-banner.png
